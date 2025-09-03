@@ -1,0 +1,19 @@
+document.getElementById("regForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let user = {
+        name: name,
+        email: email,
+        password: password
+    };
+
+    // Save to localStorage
+    localStorage.setItem("user", JSON.stringify(user));
+
+    document.getElementById("message").innerText = "Registration successful!";
+    document.getElementById("regForm").reset();
+});
